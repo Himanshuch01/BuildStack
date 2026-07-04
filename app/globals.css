@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colors */
+  --ink: #14121f;
+  --ink-soft: #4b4860;
+  --muted: #8b87a0;
+  --hairline: #ece9f5;
+  --panel: #faf9fd;
+
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --pink: #ec4899;
+  --orange: #f97316;
+  --sky: #0ea5e9;
+  --teal: #14b8a6;
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+  --grad-basic: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+  --grad-premium: linear-gradient(
+    135deg,
+    #7c3aed 0%,
+    #ec4899 65%,
+    #f97316 100%
+  );
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-panel: var(--panel);
+
+  --color-indigo: var(--indigo);
+  --color-violet: var(--violet);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-sky: var(--sky);
+  --color-teal: var(--teal);
+
+  --font-heading: var(--font-poppins);
+  --font-body: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ====== Base Styles ====== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ====== Typography ====== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ====== Custom Focus States ====== */
+*:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove default focus rings */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ====== Gradient Text Utility ====== */
+.gradient-text-brand {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-basic {
+  background: var(--grad-basic);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-premium {
+  background: var(--grad-premium);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ====== Gradient Border (safe two-layer technique) ====== */
+.gradient-border-premium {
+  position: relative;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--grad-premium) border-box;
+  border: 2px solid transparent;
+}
+
+/* ====== Decorative Dot Grid ====== */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    var(--hairline) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 24px 24px;
+}
+
+/* ====== Gradient Blob ====== */
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ====== Nav Scrolled State ====== */
+.nav-scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 3px rgba(20, 18, 31, 0.06);
+}
+
+/* ====== Smooth Shadows ====== */
+.shadow-card {
+  box-shadow:
+    0 1px 3px rgba(20, 18, 31, 0.04),
+    0 4px 12px rgba(20, 18, 31, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow:
+    0 2px 8px rgba(20, 18, 31, 0.06),
+    0 8px 24px rgba(20, 18, 31, 0.1);
+}
+
+.shadow-elevated {
+  box-shadow:
+    0 4px 12px rgba(20, 18, 31, 0.06),
+    0 12px 36px rgba(20, 18, 31, 0.12);
+}
+
+/* ====== Button Base ====== */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background: var(--grad-brand);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 16px rgba(79, 70, 229, 0.3),
+    0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--hairline);
+}
+
+.btn-ghost:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+  transform: translateY(-1px);
+}
+
+/* ====== Section Spacing ====== */
+.section-padding {
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 6rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 7rem 2rem;
+  }
+}
+
+/* ====== Custom Scrollbar ====== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
